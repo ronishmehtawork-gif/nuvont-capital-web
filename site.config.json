@@ -1,0 +1,67 @@
+{
+  "publishing": {
+    "_note": "Preview settings. At go-live set base_path to \"/\" and indexable to true.",
+    "base_path": "/nuvont-capital-web/",
+    "indexable": false,
+    "canonical_origin": "https://nuvontcapital.com",
+    "last_updated": "5 December 2026",
+    "copyright_year": "2026"
+  },
+  "company": {
+    "legal_name": "Nuvont Capital Management Private Limited",
+    "brand": "Nuvont Capital",
+    "cin": "U66190MH2025PTC457559",
+    "office_lines": [
+      "1204U, Remi Commercio, Off Veera Desai Road,",
+      "Andheri West, Mumbai 400053"
+    ],
+    "email": "contact@nuvontcapital.com",
+    "grievance_name": "Vanil Mehta",
+    "grievance_title": "Founder & CEO",
+    "phone_display": "+91 98190 61857",
+    "phone_link": "+919819061857",
+    "maps_url": "https://www.google.com/maps/search/?api=1&query=Remi+Commercio%2C+Off+Veera+Desai+Road%2C+Andheri+West%2C+Mumbai+400053"
+  },
+  "regulatory": {
+    "_note": "Leave empty until an official certificate has been issued and the wording has been approved in writing. Whatever is typed here appears in the footer of every page.",
+    "registration_label": "",
+    "registration_number": "",
+    "disclosure_lines": []
+  },
+  "team": [
+    {"slug": "vanil-mehta", "name": "Vanil Mehta", "role": "Founder & CEO", "bio": "10+ years of investing experience with deep expertise in fundamental research and scalable businesses."},
+    {"slug": "rahil-mehta", "name": "Rahil Mehta", "role": "Founder & CIO", "bio": "Investment professional focused on fundamental analysis, sector insights, and capital preservation with growth."},
+    {"slug": "mihir-singhvi", "name": "Mihir Singhvi", "role": "COO", "bio": "Finance professional with global institutional experience and expertise in risk management and technical analysis."},
+    {"slug": "jenil-jain", "name": "Jenil Jain", "role": "Research Analyst", "bio": "Equity-focused analyst with 6+ years of equity investing experience and a disciplined, data-driven research approach."},
+    {"slug": "yash-jain", "name": "Yash Jain", "role": "Research Analyst", "bio": "Fundamental research analyst with strong company-level analysis and a long-term value creation mindset."},
+    {"slug": "manya-jain", "name": "Manya Jain", "role": "Research Analyst", "bio": "Equity-focused research analyst with 5+ years of investing experience."},
+    {"slug": "manthan-surana", "name": "Manthan Surana", "role": "Associate", "bio": "Equity research and long-term value investing."},
+    {"slug": "ronish-mehta", "name": "Ronish Mehta", "role": "Associate", "bio": "Equity research and quantitative finance."}
+  ],
+  "principles": [
+    {"title": "Fundamentals-First Research", "text": "Every view starts with the business: its filings, cash flows, industry structure and the assumptions that sit behind them."},
+    {"title": "Scalable, High-Quality Businesses", "text": "We look for businesses with room to grow and the economics to fund that growth sensibly."},
+    {"title": "Strong Management & Governance", "text": "We weigh the track record, incentives and conduct of promoters and management, including related-party dealings and the quality of disclosure."},
+    {"title": "Balance Sheet Strength", "text": "We study debt, working capital and cash conversion, because a weak balance sheet narrows choices when conditions turn."},
+    {"title": "Valuation Discipline & Downside Protection", "text": "The price paid matters. We ask what could go wrong and how much is already assumed. No approach removes the risk of loss."}
+  ],
+  "beacon": [
+    {"title": "Business Quality", "text": "Durable business models, clear competitive strengths and sound returns on the capital employed."},
+    {"title": "Earnings Growth", "text": "Growth that comes from the core business and is supported by cash flows."},
+    {"title": "Analytical Depth", "text": "Primary reading of filings, industry study and close questioning of assumptions."},
+    {"title": "Capital Allocation", "text": "How management reinvests, borrows, distributes and treats minority shareholders."},
+    {"title": "Opportunity Scouting", "text": "A wide search for lightly researched businesses across sectors."},
+    {"title": "Nimble Execution", "text": "Acting with care, and without delay, when the facts change."}
+  ],
+  "focus_sectors": [
+    {"title": "Defence & Aerospace", "text": "Domestic manufacturing, supply chains and the length and quality of order cycles."},
+    {"title": "Capital Goods", "text": "Capacity expansion, order books, execution and working-capital intensity."},
+    {"title": "Data Centres & AI", "text": "Power, cooling, connectivity and the equipment and services behind computing capacity."},
+    {"title": "Semiconductors", "text": "Assembly, testing, design services and the wider electronics supply chain."},
+    {"title": "Renewable Energy", "text": "Generation equipment, grid integration, project execution and policy dependence."},
+    {"title": "Pharmaceuticals & Bio-Tech", "text": "Regulatory track record, research pipelines and manufacturing quality."},
+    {"title": "Energy Storage", "text": "Battery and storage technologies, input costs and the pace of adoption."},
+    {"title": "Industrial Automation", "text": "Factory modernisation, controls, robotics and recurring service income."}
+  ],
+  "outside_focus": ["Commodities", "Trading Companies", "Small-Cap Banking", "Commodity Chemicals"]
+}

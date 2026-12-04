@@ -1,0 +1,320 @@
+#!/usr/bin/env python3
+"""Compliance, security, link and SEO checks. Run after build.py."""
+
+import hashlib
+import json
+import re
+import sys
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlsplit
+
+ROOT = Path(__file__).resolve().parent.parent
+DIST = ROOT / "dist"
+CONFIG = json.loads((ROOT / "site.config.json").read_text(encoding="utf-8"))
+PUB, CO = CONFIG["publishing"], CONFIG["company"]
+sys.path.insert(0, str(ROOT))
+from build import CSP, PAGES  # noqa: E402
+
+errors = []
+checked = {"pages": 0, "links": 0, "files": 0}
+
+
+def fail(where, message):
+    errors.append(f"{where}: {message}")
+
+
+# Words that must not appear in any file of the repository. They are stored as
+# fingerprints so that the words themselves are never published.
+WORDS = {
+    "f697aaeaa602b1ff3da09052af6f7e5193d1d9772d1c7cead9ee166256ec5125",
+    "e7690f050af370f0eeef17377f6b4d9ab909960eae9e6fa073a149b3b21b99ea",
+    "0eb15ad185af2b351ef4be172745e9dcdfca32f2b0b4e96ffc45af98e813b74d",
+    "e211acac0ec0f4ef0da54e19271634bfe1669ea424404a200f6697679281695f",
+    "dd6d876548037ec722252b45795206575e7040eba1ca076cf1732a4a903cadba",
+    "dbfe937585b4147cb6f305277685021c22cafe00bdc241fd870c500d3e87cb2b",
+    "f9b89ad44ffd52b6b45b9e8f2b4411b359dbd1f3da3f0d4b79c165ef77b5667a",
+    "47032622e20b741b293bd1fe1430229d032868cd769075f0a62ac9e985242fd9",
+    "870e586efea39af229438e2fa46bbc6d4a40cb1c4d78884de06e7fb54847bbc1",
+    "99401a294931bb4fb58bc21f4079b18bdf37a1894e311ec1069be547d861adb9",
+}
+FRAGMENTS = {
+    8: "d9c7b8f0df2e535cb793efe5bf2a74b75c6db402e67547db64dba6308a6dbca1",
+    5: "015432f11e7b42cb6b23393999de938660b0353264d73294687ef80c8e4c3955",
+}
+
+REGISTERED_MARK = chr(174)
+# Patterns checked in every repository file.
+REPO_PATTERNS = {
+    "registered-trademark symbol": re.compile(REGISTERED_MARK + "|&" + "reg;|&" + "#174;", re.I),
+    "claim of SEBI registration": re.compile("sebi" + r"[\s\-]{0,3}" + "registered", re.I),
+    "fund registration number": re.compile(r"IN/AIF\d", re.I),
+}
+# Patterns checked in the visible text of the published pages.
+PAGE_PATTERNS = {
+    "dealing or advice wording": r"\b(buy|buys|buying|sell|sells|selling|target price|price target|multibagger|outperform\w*|we advise|you should invest)\b",
+    "assured or risk-free return wording": r"\b(assured returns?|risk[- ]free|sure[- ]shot)\b",
+    "performance or size figures": r"\b(cagr|aum|irr|alpha)\b|\d+(\.\d+)?\s?%",
+    "fund offering terms": r"\b(minimum (capital|investment|contribution)|open[- ]ended|close[- ]ended|ticket size|hurdle rate|management fee|performance fee)\b",
+    "money amounts": "(" + chr(0x20B9) + r"|\bINR\b|\bRs\.?\s?\d|\b(lakhs?|crores?)\b)",
+}
+
+
+def repo_files():
+    skip = {".git", "dist", ".tmp", "__pycache__", "node_modules"}
+    for path in ROOT.rglob("*"):
+        if path.is_file() and not skip.intersection(path.relative_to(ROOT).parts):
+            yield path
+
+
+def digest(text):
+    return hashlib.sha256(text.encode()).hexdigest()
+
+
+def check_blocked_wording():
+    text_types = {".py", ".html", ".css", ".js", ".json", ".md", ".txt", ".yml", ".svg", ".xml", ""}
+    for path in list(repo_files()) + [p for p in DIST.rglob("*") if p.is_file()]:
+        name = str(path.relative_to(ROOT))
+        content = ""
+        if path.suffix.lower() in text_types:
+            content = path.read_text(encoding="utf-8", errors="ignore")
+            checked["files"] += 1
+        for token in re.findall(r"[a-z]+", (name + "\n" + content).lower()):
+            if digest(token) in WORDS:
+                fail(name, "contains a blocked word")
+                break
+            if any(digest(token[i:i + size]) == mark
+                   for size, mark in FRAGMENTS.items()
+                   for i in range(len(token) - size + 1)):
+                fail(name, "contains a blocked name")
+                break
+        for label, pattern in REPO_PATTERNS.items():
+            if pattern.search(content):
+                fail(name, f"contains {label}")
+
+
+class Page(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.tags, self.text, self.headings, self.ids = [], [], [], set()
+        self._skip = 0
+        self._script_open = None
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        self.tags.append((tag, attrs))
+        if "id" in attrs:
+            self.ids.add(attrs["id"])
+        if re.fullmatch(r"h[1-6]", tag):
+            self.headings.append(int(tag[1]))
+        if tag in ("script", "style"):
+            self._skip += 1
+            self._script_open = (tag, attrs)
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "style"):
+            self._skip -= 1
+            self._script_open = None
+
+    def handle_data(self, data):
+        if self._skip:
+            if data.strip():
+                self.tags.append(("inline-code", {}))
+        else:
+            self.text.append(data)
+
+
+def parse(path):
+    page = Page()
+    page.feed(path.read_text(encoding="utf-8"))
+    return page
+
+
+def resolve(page_path, url):
+    """Return the file inside dist/ that a local URL points to."""
+    path = urlsplit(url).path
+    base = PUB["base_path"]
+    if path.startswith("/"):
+        if not path.startswith(base):
+            return None
+        target = DIST / path[len(base):]
+    elif path == "":
+        return page_path
+    else:
+        target = page_path.parent / path
+    target = target.resolve()
+    if target.is_dir():
+        target = target / "index.html"
+    if DIST.resolve() not in target.parents:
+        return None
+    return target
+
+
+def check_page(path):
+    name = "dist/" + str(path.relative_to(DIST))
+    raw = path.read_text(encoding="utf-8")
+    page = parse(path)
+    checked["pages"] += 1
+    tags = page.tags
+    metas = [a for t, a in tags if t == "meta"]
+
+    if not raw.startswith("<!DOCTYPE html>"):
+        fail(name, "missing doctype")
+    if not any(t == "html" and a.get("lang") for t, a in tags):
+        fail(name, "missing page language")
+    policy = [a.get("content") for a in metas if a.get("http-equiv") == "Content-Security-Policy"]
+    if policy != [CSP]:
+        fail(name, "Content Security Policy missing or changed")
+    if any(t == "inline-code" for t, _ in tags) or any(t == "style" for t, _ in tags):
+        fail(name, "inline script or style")
+    for tag, attrs in tags:
+        if "style" in attrs or any(k.startswith("on") for k in attrs):
+            fail(name, f"inline style or event handler on <{tag}>")
+        if tag == "script" and not attrs.get("src"):
+            fail(name, "script without a source file")
+        if tag in ("form", "iframe", "object", "embed", "input"):
+            fail(name, f"unexpected <{tag}> element")
+        if tag == "img" and "alt" not in attrs:
+            fail(name, "image without alt text")
+
+    for tag, attrs in tags:
+        for key in ("href", "src"):
+            url = attrs.get(key)
+            if url is None:
+                continue
+            checked["links"] += 1
+            scheme = urlsplit(url).scheme
+            is_meta_link = tag == "link" and attrs.get("rel") == "canonical"
+            if scheme in ("mailto", "tel"):
+                continue
+            if scheme or url.startswith("//"):
+                if scheme != "https":
+                    fail(name, f"link is not https: {url}")
+                if is_meta_link:
+                    continue
+                if tag != "a":
+                    fail(name, f"loads an outside resource: {url}")
+                elif not {"noopener", "noreferrer"} <= set(attrs.get("rel", "").split()):
+                    fail(name, f"outside link without noopener noreferrer: {url}")
+                continue
+            if url.startswith("#"):
+                if url[1:] not in page.ids:
+                    fail(name, f"broken anchor: {url}")
+                continue
+            target = resolve(path, url)
+            if target is None or not target.is_file():
+                fail(name, f"broken link: {url}")
+
+    if page.headings.count(1) != 1:
+        fail(name, "page needs exactly one main heading")
+    previous = 0
+    for level in page.headings:
+        if level > previous + 1:
+            fail(name, f"heading level jumps from {previous} to {level}")
+        previous = level
+
+    if path.name != "404.html":
+        relative = str(path.parent.relative_to(DIST))
+        expected = PUB["canonical_origin"] + "/" + ("" if relative == "." else relative + "/")
+        canonical = [a.get("href") for t, a in tags if t == "link" and a.get("rel") == "canonical"]
+        if canonical != [expected]:
+            fail(name, f"canonical should be {expected}")
+        for prop in ("og:title", "og:description", "og:image", "og:url"):
+            if not any(a.get("property") == prop and a.get("content") for a in metas):
+                fail(name, f"missing {prop}")
+        if not any(a.get("name") == "description" and a.get("content") for a in metas):
+            fail(name, "missing description")
+        robots = [a.get("content") for a in metas if a.get("name") == "robots"]
+        wanted = "index, follow" if PUB["indexable"] else "noindex, nofollow"
+        if robots != [wanted]:
+            fail(name, f"robots tag should be '{wanted}'")
+
+    visible = " ".join(page.text) + " " + " ".join(
+        a.get(k, "") for _, a in tags for k in ("alt", "aria-label", "content") if k in a
+        and not a.get("http-equiv") and a.get("name") != "viewport")
+    for label, pattern in PAGE_PATTERNS.items():
+        found = re.search(pattern, visible, re.I)
+        if found:
+            fail(name, f"{label}: '{found.group(0)}'")
+
+    emails = set(re.findall(r"[\w.+-]+@[\w-]+\.[\w.-]*\w", raw))
+    if emails - {CO["email"]}:
+        fail(name, "shows an email address other than the official one")
+    phones = {re.sub(r"\D", "", p) for p in re.findall(r"\+91[\d\s-]{8,14}\d", raw)}
+    if phones - {re.sub(r"\D", "", CO["phone_link"])}:
+        fail(name, "shows a telephone number other than the approved one")
+
+
+def check_scripts_and_styles():
+    banned = ["innerHTML", "outerHTML", "insertAdjacentHTML", "document.write", "eval(",
+              "new Function", "fetch(", "XMLHttpRequest", "sendBeacon", "localStorage",
+              "document.cookie"]
+    for path in DIST.rglob("*.js"):
+        text = path.read_text(encoding="utf-8")
+        for word in banned:
+            if word in text:
+                fail(path.name, f"uses {word}")
+    for path in DIST.rglob("*.css"):
+        text = path.read_text(encoding="utf-8")
+        if "@import" in text:
+            fail(path.name, "uses @import")
+        for url in re.findall(r"url\(\s*[\"']?([^\"')]+)", text):
+            checked["links"] += 1
+            if urlsplit(url).scheme or url.startswith("//") or not (path.parent / url).resolve().is_file():
+                fail(path.name, f"bad stylesheet url: {url}")
+        sizes = [float(x) for x in re.findall(r"font-size:\s*(\d+(?:\.\d+)?)px", text)]
+        if sizes and min(sizes) < 12:
+            fail(path.name, "has a font size below 12px")
+    for path in DIST.rglob("*.svg"):
+        text = path.read_text(encoding="utf-8")
+        if re.search(r"<script|\son\w+=|<foreignObject|href=[\"']https?:", text, re.I):
+            fail(path.name, "image file contains active content")
+
+
+def check_required_content():
+    home = " ".join(parse(DIST / "index.html").text)
+    home = re.sub(r"\s+", " ", home)
+    required = [CO["legal_name"], CO["cin"], "1204U, Remi Commercio", "400053", CO["email"],
+                CO["phone_display"], CO["grievance_name"], CO["grievance_title"]]
+    for item in required:
+        if item not in home:
+            fail("dist/index.html", f"statutory footer is missing '{item}'")
+    team = re.sub(r"\s+", " ", " ".join(parse(DIST / "team" / "index.html").text))
+    if len(CONFIG["team"]) != 8:
+        fail("site.config.json", "team should have 8 people")
+    for person in CONFIG["team"]:
+        if person["name"] not in team or person["role"] not in team:
+            fail("dist/team/index.html", f"missing {person['name']}")
+    if len(CONFIG["principles"]) != 5:
+        fail("site.config.json", "there should be 5 principles")
+
+    sitemap = (DIST / "sitemap.xml").read_text(encoding="utf-8")
+    for page in PAGES:
+        if f"<loc>{PUB['canonical_origin']}/{page[1]}</loc>" not in sitemap:
+            fail("sitemap.xml", f"missing /{page[1]}")
+    robots = (DIST / "robots.txt").read_text(encoding="utf-8")
+    if f"Sitemap: {PUB['canonical_origin']}/sitemap.xml" not in robots:
+        fail("robots.txt", "missing sitemap line")
+    if list(ROOT.rglob("CNAME")):
+        fail("repository", "a CNAME file is present; the domain is not connected yet")
+
+
+def main():
+    if not DIST.is_dir():
+        sys.exit("Run build.py first.")
+    check_blocked_wording()
+    for path in sorted(DIST.rglob("*.html")):
+        check_page(path)
+    check_scripts_and_styles()
+    check_required_content()
+    if errors:
+        print(f"FAILED: {len(errors)} problem(s)")
+        for line in errors:
+            print("  -", line)
+        sys.exit(1)
+    print(f"PASSED: {checked['pages']} pages, {checked['links']} links, "
+          f"{checked['files']} files scanned for blocked wording")
+
+
+if __name__ == "__main__":
+    main()
