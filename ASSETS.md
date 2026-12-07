@@ -20,6 +20,7 @@ document: everything in this repository is public.
 | `assets/team/manya-jain.jpg` | 800 x 1000 | |
 | `assets/team/manthan-surana.jpg` | 800 x 1000 | |
 | `assets/team/ronish-mehta.jpg` | 800 x 1000 | |
+| `assets/team/vishal-choudhary.jpg` | 800 x 1000 | |
 | `assets/photos/hero.jpg` | 2400 x 1200 | Licensed photo only |
 | `assets/photos/principles.jpg` | 1400 x 1000 | Licensed photo only |
 | `assets/photos/research.jpg` | 2400 x 1600 | Licensed photo only |

@@ -67,7 +67,7 @@ main:focus { outline: none; }
 .site-header { border-bottom: 1px solid rgba(6, 54, 49, 0.14); background: var(--white); }
 .header-row { display: flex; align-items: center; justify-content: space-between; gap: var(--gutter); min-height: clamp(72px, 7vw, 104px); }
 .logo { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; min-height: 44px; }
-.logo-img { height: clamp(30px, 3vw, 44px); width: auto; }
+.logo-img { height: clamp(22px, 2vw, 30px); width: auto; }
 .logo-mark {
   display: inline-flex; align-items: center; justify-content: center; width: 1.45em; height: 1.45em; flex: none;
   font-family: var(--serif); font-weight: 600; background: var(--green-900); color: var(--cream);

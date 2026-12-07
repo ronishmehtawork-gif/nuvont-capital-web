@@ -36,7 +36,8 @@
     {"slug": "yash-jain", "name": "Yash Jain", "role": "Research Analyst", "bio": "Fundamental research analyst with strong company-level analysis and a long-term value creation mindset."},
     {"slug": "manya-jain", "name": "Manya Jain", "role": "Research Analyst", "bio": "Equity-focused research analyst with 5+ years of investing experience."},
     {"slug": "manthan-surana", "name": "Manthan Surana", "role": "Associate", "bio": "Equity research and long-term value investing."},
-    {"slug": "ronish-mehta", "name": "Ronish Mehta", "role": "Associate", "bio": "Equity research and quantitative finance."}
+    {"slug": "ronish-mehta", "name": "Ronish Mehta", "role": "Associate", "bio": "Equity research and quantitative finance."},
+    {"slug": "vishal-choudhary", "name": "Vishal Choudhary", "role": "", "bio": ""}
   ],
   "principles": [
     {"title": "Fundamentals-First Research", "text": "Every view starts with the business: its filings, cash flows, industry structure and the assumptions that sit behind them."},

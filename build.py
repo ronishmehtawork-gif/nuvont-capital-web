@@ -105,8 +105,9 @@ def team_cards(prefix):
         out.append(
             f'<li class="person">{visual}'
             f'<h2 class="person-name">{escape(person["name"])}</h2>'
-            f'<p class="person-role">{escape(person["role"])}</p>'
-            f'<p class="person-bio">{escape(person["bio"])}</p></li>'
+            + (f'<p class="person-role">{escape(person["role"])}</p>' if person.get("role") else "")
+            + (f'<p class="person-bio">{escape(person["bio"])}</p>' if person.get("bio") else "")
+            + '</li>'
         )
     return "\n".join(out)
 
