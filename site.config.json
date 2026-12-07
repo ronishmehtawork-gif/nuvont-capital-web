@@ -1,7 +1,7 @@
 {
   "publishing": {
     "_note": "Preview settings. At go-live set base_path to \"/\" and indexable to true.",
-    "base_path": "/nuvont-capital-web/",
+    "base_path": "/",
     "indexable": false,
     "canonical_origin": "https://nuvontcapital.com",
     "last_updated": "5 December 2026",
