@@ -31,6 +31,7 @@ CSP = (
 # key, label, path, short line shown in the phone menu and on the "next page" cards
 NAV = [
     ("home", "Home", "", "Start here"),
+    ("offerings", "Our Offerings", "our-offerings/", "The fund"),
     ("philosophy", "Philosophy", "philosophy/", "How we think"),
     ("research", "Research Focus", "research-focus/", "What we study"),
     ("team", "Team", "team/", "The people"),
@@ -38,15 +39,18 @@ NAV = [
 ]
 
 # Which 3D camera leg each page uses (see tools/scene/scene.src.js)
-SCENES = {"home": "home", "philosophy": "philosophy", "research-focus": "research",
+SCENES = {"home": "home", "our-offerings": "research", "philosophy": "philosophy", "research-focus": "research",
           "team": "team", "contact": "contact", "disclaimer": "legal", "privacy": "legal",
           "terms": "legal"}
 
 # key, output path, <title>, description, nav item to highlight
 PAGES = [
     ("home", "", "Nuvont Capital | Backing the leaders of tomorrow, today",
-     "Nuvont Capital Management Private Limited is a Mumbai-based investment management firm built on disciplined, research-led work.",
+     "Nuvont Capital Management Private Limited is a Mumbai-based investment firm built on disciplined, research-led work.",
      "home"),
+    ("our-offerings", "our-offerings/", "Our Offerings | Nuvont Capital",
+     "Nuvont Capital's Category III Alternative Investment Fund: approach, structure and risk management. Registration with SEBI is in progress.",
+     "offerings"),
     ("philosophy", "philosophy/", "Investment Philosophy | Nuvont Capital",
      "The Beacon framework and the five principles that guide research at Nuvont Capital.",
      "philosophy"),

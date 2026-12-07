@@ -22,7 +22,7 @@ DIST = ROOT / "dist"
 BASE = json.loads((ROOT / "site.config.json").read_text())["publishing"]["base_path"]
 SHOTS = Path(os.environ.get("SHOTS_DIR", ROOT / ".tmp" / "shots"))
 
-PAGES = ["", "philosophy/", "research-focus/", "team/", "contact/",
+PAGES = ["", "our-offerings/", "philosophy/", "research-focus/", "team/", "contact/",
          "disclaimer/", "privacy/", "terms/", "404.html"]
 # name, width, height, is a phone, save screenshots
 VIEWPORTS = [
@@ -48,6 +48,8 @@ LAYOUT_CHECK = """
     if (ignore(el) || !shown(el)) continue;
     const r = el.getBoundingClientRect();
     if (r.width === 0) continue;
+    // A panel that has not been revealed yet is invisible and tilted; it is judged once it appears.
+    if (el.closest('.reveal:not(.in)') && getComputedStyle(el.closest('.reveal:not(.in)')).opacity === '0') continue;
     if (r.right > vw + 0.5 || r.left < -0.5) out.push(`${label(el)} sticks out (${Math.round(r.left)} to ${Math.round(r.right)})`);
   }
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -267,7 +269,7 @@ def main():
         expect(progress > 0.95, f"progress bar did not reach the end ({progress})")
         page.locator(".next-card").click()
         page.wait_for_load_state("networkidle")
-        expect(page.url.rstrip("/").endswith("philosophy"), f"next card went to {page.url}")
+        expect(page.url.rstrip("/").endswith("our-offerings"), f"next card went to {page.url}")
         context.close()
 
         # Visitors whose browser cannot do WebGL still get a complete site.

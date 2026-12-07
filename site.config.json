@@ -29,12 +29,12 @@
     "disclosure_lines": []
   },
   "team": [
-    {"slug": "vanil-mehta", "name": "Vanil Mehta", "role": "Founder & CEO", "bio": "10+ years of investing experience with deep expertise in fundamental research and scalable businesses."},
-    {"slug": "rahil-mehta", "name": "Rahil Mehta", "role": "Founder & CIO", "bio": "Investment professional focused on fundamental analysis, sector insights, and capital preservation with growth."},
-    {"slug": "mihir-singhvi", "name": "Mihir Singhvi", "role": "COO", "bio": "Finance professional with global institutional experience and expertise in risk management and technical analysis."},
-    {"slug": "jenil-jain", "name": "Jenil Jain", "role": "Research Analyst", "bio": "Equity-focused analyst with 6+ years of equity investing experience and a disciplined, data-driven research approach."},
-    {"slug": "yash-jain", "name": "Yash Jain", "role": "Research Analyst", "bio": "Fundamental research analyst with strong company-level analysis and a long-term value creation mindset."},
-    {"slug": "manya-jain", "name": "Manya Jain", "role": "Research Analyst", "bio": "Equity-focused research analyst with 5+ years of investing experience."},
+    {"slug": "vanil-mehta", "name": "Vanil Mehta", "role": "Founder & CEO", "bio": "Vanil Mehta brings 10 years of investing experience managing the family office portfolio. An MBA graduate with advanced financial training, he specialises in deep-dive fundamental research and has a keen eye for scalable businesses."},
+    {"slug": "rahil-mehta", "name": "Rahil Mehta", "role": "Founder & CIO", "bio": "Rahil Mehta holds a Master's degree and has pursued five equity-specific fundamental courses. With over five years of active investment management, he brings a sharp analytical edge, sectoral insights and a strong focus on capital preservation with growth."},
+    {"slug": "mihir-singhvi", "name": "Mihir Singhvi", "role": "COO", "bio": "Mihir Singhvi holds an MBA in Finance from Atlasskilltech University and brings experience across global financial institutions and investment roles."},
+    {"slug": "jenil-jain", "name": "Jenil Jain", "role": "Research Analyst", "bio": "Jenil Jain holds a BBA with a specialisation in Finance from NMIMS and brings over six years of experience in equity market investing. As a Research Analyst, he specialises in SME investing, precision-driven analysis and disciplined research frameworks."},
+    {"slug": "yash-jain", "name": "Yash Jain", "role": "Research Analyst", "bio": "Yash Jain holds a BBA in Finance from NMIMS, Mumbai, and has been actively investing in equity markets for over four years. As a fundamental research analyst, he brings strong company-level analytical skills, disciplined evaluation frameworks and a focus on long-term value creation through rigorous research."},
+    {"slug": "manya-jain", "name": "Manya Jain", "role": "Research Analyst", "bio": "Manya Jain is pursuing a BFM with a specialisation in Finance from H.R. College and brings over five years of experience in equity market investing."},
     {"slug": "manthan-surana", "name": "Manthan Surana", "role": "Associate", "bio": "Equity research and long-term value investing."},
     {"slug": "ronish-mehta", "name": "Ronish Mehta", "role": "Associate", "bio": "Equity research and quantitative finance."},
     {"slug": "vishal-choudhary", "name": "Vishal Choudhary", "role": "", "bio": ""}
@@ -47,12 +47,12 @@
     {"title": "Valuation Discipline & Downside Protection", "text": "The price paid matters. We ask what could go wrong and how much is already assumed. No approach removes the risk of loss."}
   ],
   "beacon": [
-    {"title": "Business Quality", "text": "Durable business models, clear competitive strengths and sound returns on the capital employed."},
-    {"title": "Earnings Growth", "text": "Growth that comes from the core business and is supported by cash flows."},
-    {"title": "Analytical Depth", "text": "Primary reading of filings, industry study and close questioning of assumptions."},
-    {"title": "Capital Allocation", "text": "How management reinvests, borrows, distributes and treats minority shareholders."},
-    {"title": "Opportunity Scouting", "text": "A wide search for lightly researched businesses across sectors."},
-    {"title": "Nimble Execution", "text": "Acting with care, and without delay, when the facts change."}
+    {"title": "Business Quality", "text": "Focus on companies with durable competitive advantages that sustain long-term profitability."},
+    {"title": "Earnings Growth", "text": "Preference for scalable business models with consistent growth visibility and improving margins."},
+    {"title": "Analytical Depth", "text": "Rigorous bottom-up research supported by deep industry insights and proprietary analysis."},
+    {"title": "Capital Allocation", "text": "Assessment of management's discipline in deploying capital, balance sheet strength and leverage decisions."},
+    {"title": "Opportunity Scouting", "text": "Identification of structural tailwinds, emerging themes and mispriced long-term opportunities."},
+    {"title": "Nimble Execution", "text": "Agile portfolio management that adapts to evolving market conditions and new information."}
   ],
   "focus_sectors": [
     {"title": "Defence & Aerospace", "text": "Domestic manufacturing, supply chains and the length and quality of order cycles."},

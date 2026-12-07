@@ -60,6 +60,11 @@ PAGE_PATTERNS = {
 }
 
 
+# The Our Offerings page carries the fund's own terms, which the owner asked to publish.
+# The claim of SEBI registration and any registration number stay blocked everywhere.
+OFFERINGS_ALLOWED = {"fund offering terms", "money amounts"}
+
+
 def repo_files():
     skip = {".git", "dist", ".tmp", "__pycache__", "node_modules"}
     for path in ROOT.rglob("*"):
@@ -233,6 +238,8 @@ def check_page(path):
         a.get(k, "") for _, a in tags for k in ("alt", "aria-label", "content") if k in a
         and not a.get("http-equiv") and a.get("name") != "viewport")
     for label, pattern in PAGE_PATTERNS.items():
+        if path.parent.name == "our-offerings" and label in OFFERINGS_ALLOWED:
+            continue
         found = re.search(pattern, visible, re.I)
         if found:
             fail(name, f"{label}: '{found.group(0)}'")
