@@ -1,59 +1,61 @@
-<section class="hero wrap">
-  <div class="hero-media">
-    {{photo_hero}}
-    <p class="hero-card"><span>Research-led.</span> <span>Long-term.</span> <span>Risk-aware.</span></p>
+<section class="hero" data-section="Welcome" aria-labelledby="hero-heading">
+  <div class="wrap hero-inner">
+    <p class="eyebrow hero-eyebrow">Nuvont Capital &middot; Mumbai</p>
+    <h1 id="hero-heading" class="hero-title">Backing the leaders of <em>tomorrow</em>, today.</h1>
+    <p class="lead hero-lead">At Nuvont, we invest early, think long term, and act with conviction; guided by research depth and an uncompromising approach to risk.</p>
+    <p class="hero-actions">
+      <a class="button" href="{{prefix}}philosophy/">Our philosophy</a>
+      <a class="button button-ghost" href="{{prefix}}research-focus/">Research focus</a>
+    </p>
   </div>
-  <div class="hero-copy">
-    <h1>Backing the leaders of tomorrow, today.</h1>
-    <p class="lead">At Nuvont, we invest early, think long term, and act with conviction; guided by research depth and an uncompromising approach to risk.</p>
+  <a class="scroll-cue" href="#about-heading"><span class="scroll-cue-text">Scroll<span class="visually-hidden"> to About Us</span></span><span class="scroll-cue-line" aria-hidden="true"></span></a>
+</section>
+
+<section class="statement" data-section="Approach" aria-label="Our approach in three lines">
+  <div class="wrap">
+    <p class="statement-line reveal">Research-led.</p>
+    <p class="statement-line reveal">Long-term.</p>
+    <p class="statement-line reveal">Risk-aware.</p>
   </div>
 </section>
 
-<section class="band band-dark about" aria-labelledby="about-heading">
-  <div class="wrap about-inner">
+<section class="wrap block" data-section="About us" aria-labelledby="about-heading">
+  <div class="glass about-panel reveal">
     <h2 id="about-heading">About Us</h2>
-    <p>Nuvont Capital is a Mumbai-based investment management firm built on disciplined, bottom-up research. Our approach is sector-agnostic and centred on understanding businesses in depth: how they earn, how they allocate capital, who runs them and what could go wrong.</p>
-    <p>We think in years rather than weeks, and we treat care for capital as a discipline that begins with research.</p>
+    <div class="about-text">
+      <p>Nuvont Capital is a Mumbai-based investment management firm built on disciplined, bottom-up research. Our approach is sector-agnostic and centred on understanding businesses in depth: how they earn, how they allocate capital, who runs them and what could go wrong.</p>
+      <p>We think in years rather than weeks, and we treat care for capital as a discipline that begins with research.</p>
+    </div>
   </div>
 </section>
 
-<section class="wrap section ethos" aria-labelledby="ethos-heading">
-  <h2 id="ethos-heading" class="display">Our Investment Ethos</h2>
-  <div class="ethos-grid">
-    <p class="ethos-intro">Beacon is Nuvont Capital&rsquo;s core investment framework, guiding disciplined and considered capital allocation.</p>
-    <ul class="pillars">
+<section class="wrap block ethos" data-section="Ethos" aria-labelledby="ethos-heading">
+  <h2 id="ethos-heading" class="display reveal">Our Investment Ethos</h2>
+  <p class="ethos-intro reveal">Beacon is Nuvont Capital&rsquo;s core investment framework, guiding disciplined and considered capital allocation.</p>
+  <div class="drum" data-drum>
+    <ul class="pillars drum-ring" aria-label="The six lenses of the Beacon framework">
 {{beacon_h3}}
     </ul>
   </div>
 </section>
 
-<section class="principles section" aria-labelledby="principles-heading">
-  <div class="wrap">
-    <h2 id="principles-heading" class="eyebrow">Our Principles</h2>
-    <div class="carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="Our five principles">
-      <div class="carousel-panel">
-        <div class="slides" aria-live="polite">
+<section class="wrap block principles" data-section="Principles" aria-labelledby="principles-heading">
+  <h2 id="principles-heading" class="display reveal">Our Principles</h2>
+  <div class="deck" data-deck role="region" aria-roledescription="carousel" aria-label="Our five principles">
+    <ol class="deck-slides">
 {{principle_slides}}
-        </div>
-        <div class="carousel-controls">
-          <button type="button" class="arrow" data-prev aria-label="Previous principle"><span aria-hidden="true">&larr;</span></button>
-          <div class="dots">
-{{principle_dots}}
-          </div>
-          <button type="button" class="arrow" data-next aria-label="Next principle"><span aria-hidden="true">&rarr;</span></button>
-        </div>
-      </div>
-      <div class="carousel-media">{{photo_principles}}</div>
-    </div>
+    </ol>
   </div>
 </section>
 
-<section class="wrap section split" aria-labelledby="focus-heading">
-  <div class="split-copy">
-    <h2 id="focus-heading">Research Focus</h2>
-    <p>Our research looks at Indian SME-listed, small-cap and micro-cap companies, and selected businesses before they list.</p>
-    <p>The framework is sector-agnostic, while our reading currently concentrates on areas where we are building depth. These segments can be less liquid, more volatile and less widely studied than larger companies.</p>
-    <p><a class="button" href="{{prefix}}research-focus/">Know more<span class="visually-hidden"> about our research focus</span></a></p>
+<section class="wrap block focus-teaser" data-section="Research focus" aria-labelledby="focus-heading">
+  <div class="glass focus-panel reveal">
+    <div class="focus-copy">
+      <h2 id="focus-heading">Research Focus</h2>
+      <p>Our research looks at Indian SME-listed, small-cap and micro-cap companies, and selected businesses before they list.</p>
+      <p>The framework is sector-agnostic, while our reading currently concentrates on areas where we are building depth. These segments can be less liquid, more volatile and less widely studied than larger companies.</p>
+      <p><a class="button" href="{{prefix}}research-focus/">Know more<span class="visually-hidden"> about our research focus</span></a></p>
+    </div>
+    <div class="slabs" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
   </div>
-  <div class="split-media">{{photo_research}}</div>
 </section>

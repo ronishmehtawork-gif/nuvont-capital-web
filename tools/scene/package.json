@@ -1,0 +1,13 @@
+{
+  "name": "nuvont-scene",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Builds assets/js/scene.js, the 3D background of the website. Run: npm install && npm run bundle",
+  "scripts": {
+    "bundle": "esbuild scene.src.js --bundle --minify --format=iife --target=es2019 --legal-comments=none --outfile=../../assets/js/scene.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "three": "^0.170.0"
+  }
+}

@@ -3,7 +3,7 @@
 Public corporate website of Nuvont Capital Management Private Limited.
 Static HTML, CSS and a little JavaScript, published on GitHub Pages.
 No server, database, forms, cookies set by the company, analytics or
-third-party fonts.
+third-party fonts. Fonts: Instrument Serif and IBM Plex Sans.
 
 ## Where things are
 
@@ -11,7 +11,8 @@ third-party fonts.
 |---|---|
 | `site.config.json` | Company details, team, principles, sectors, publishing switches |
 | `pages/` | The words on each page |
-| `assets/` | Styles, script, fonts, brand files, photos (see `ASSETS.md`) |
+| `assets/` | Styles, scripts, fonts, brand files, team photos (see `ASSETS.md`) |
+| `tools/scene/` | Source of the 3D background. `assets/js/scene.js` is built from it |
 | `build.py` | Puts the pages together into `dist/` |
 | `tests/` | Checks that must pass before anything is published |
 | `.github/workflows/deploy.yml` | Builds, checks and publishes on every change to `main` |
@@ -22,6 +23,19 @@ third-party fonts.
     python3 tests/check_static.py
     pip install -r requirements-test.txt && playwright install chromium
     python3 tests/check_visual.py
+
+## The 3D background
+
+The towers, the layered logo and the camera that moves as you scroll are drawn
+in the browser with WebGL, using a bundled copy of three.js (MIT licence).
+Nothing is loaded from another site. Visitors whose device cannot do WebGL, or
+who ask for less motion, get a still picture or the plain green background, and
+every page still reads the same. To change the scene:
+
+    cd tools/scene && npm install && npm run bundle
+
+Then commit the new `assets/js/scene.js`. The folder `node_modules` is not
+committed.
 
 ## Rules for content
 

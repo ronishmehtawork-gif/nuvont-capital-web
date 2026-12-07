@@ -28,13 +28,19 @@ CSP = (
     "form-action 'none'; upgrade-insecure-requests"
 )
 
+# key, label, path, short line shown in the phone menu and on the "next page" cards
 NAV = [
-    ("home", "Home", ""),
-    ("philosophy", "Philosophy", "philosophy/"),
-    ("research", "Research Focus", "research-focus/"),
-    ("team", "Team", "team/"),
-    ("contact", "Contact Us", "contact/"),
+    ("home", "Home", "", "Start here"),
+    ("philosophy", "Philosophy", "philosophy/", "How we think"),
+    ("research", "Research Focus", "research-focus/", "What we study"),
+    ("team", "Team", "team/", "The people"),
+    ("contact", "Contact Us", "contact/", "Get in touch"),
 ]
+
+# Which 3D camera leg each page uses (see tools/scene/scene.src.js)
+SCENES = {"home": "home", "philosophy": "philosophy", "research-focus": "research",
+          "team": "team", "contact": "contact", "disclaimer": "legal", "privacy": "legal",
+          "terms": "legal"}
 
 # key, output path, <title>, description, nav item to highlight
 PAGES = [
@@ -73,17 +79,8 @@ def first_asset(folder, stem, extensions):
     return None
 
 
-def photo(name, prefix, alt, css_class, eager=False):
-    """A real photo if one has been dropped in, otherwise the placeholder art."""
-    real = first_asset("photos", name, ["jpg", "jpeg", "png", "webp"])
-    src = real or f"assets/placeholders/{name}.svg"
-    loading = 'fetchpriority="high"' if eager else 'loading="lazy"'
-    return (f'<img class="{css_class}" src="{prefix}{src}" '
-            f'alt="{escape(alt) if real else ""}" {loading}>')
-
-
-def logo(prefix, tone):
-    """tone is 'dark' (for white backgrounds) or 'light' (for dark green)."""
+def logo(prefix, tone="light"):
+    """The site is dark green throughout, so the light (cream) logo is used."""
     real = first_asset("brand", f"logo-{tone}", ["svg", "png"])
     if real:
         return f'<img class="logo-img" src="{prefix}{real}" alt="{escape(CO["brand"])}">'
@@ -103,7 +100,7 @@ def team_cards(prefix):
             visual = (f'<div class="portrait monogram" aria-hidden="true">'
                       f'<span>{escape(initials)}</span></div>')
         out.append(
-            f'<li class="person">{visual}'
+            f'<li class="person tilt reveal">{visual}'
             f'<h2 class="person-name">{escape(person["name"])}</h2>'
             + (f'<p class="person-role">{escape(person["role"])}</p>' if person.get("role") else "")
             + (f'<p class="person-bio">{escape(person["bio"])}</p>' if person.get("bio") else "")
@@ -114,9 +111,9 @@ def team_cards(prefix):
 
 def beacon_items(level):
     return "\n".join(
-        f'<li class="pillar"><h{level}>{escape(p["title"])}</h{level}>'
-        f'<p>{escape(p["text"])}</p></li>'
-        for p in CONFIG["beacon"]
+        f'<li class="pillar"><span class="pillar-no" aria-hidden="true">{n:02d}</span>'
+        f'<h{level}>{escape(p["title"])}</h{level}><p>{escape(p["text"])}</p></li>'
+        for n, p in enumerate(CONFIG["beacon"], start=1)
     )
 
 
@@ -125,20 +122,12 @@ def principle_slides(prefix):
     out = []
     for number, p in enumerate(CONFIG["principles"], start=1):
         out.append(
-            f'<div class="slide" role="group" aria-roledescription="slide" '
+            f'<li class="slide" role="group" aria-roledescription="slide" '
             f'aria-label="{number} of {total}">'
             f'<p class="step">Step {number:02d}</p>'
-            f'<h3>{escape(p["title"])}</h3><p>{escape(p["text"])}</p></div>'
+            f'<h3>{escape(p["title"])}</h3><p>{escape(p["text"])}</p></li>'
         )
     return "\n".join(out)
-
-
-def principle_dots():
-    return "\n".join(
-        f'<button type="button" class="dot" data-dot="{i}" '
-        f'aria-label="Show principle {i + 1}"></button>'
-        for i in range(len(CONFIG["principles"]))
-    )
 
 
 def principle_list():
@@ -151,8 +140,9 @@ def principle_list():
 
 def sector_cards():
     return "\n".join(
-        f'<li class="sector"><h3>{escape(s["title"])}</h3><p>{escape(s["text"])}</p></li>'
-        for s in CONFIG["focus_sectors"]
+        f'<li class="sector glass tilt reveal"><span class="sector-no" aria-hidden="true">{n:02d}</span>'
+        f'<h3>{escape(s["title"])}</h3><p>{escape(s["text"])}</p></li>'
+        for n, s in enumerate(CONFIG["focus_sectors"], start=1)
     )
 
 
@@ -183,16 +173,22 @@ def status_statement():
 
 def header(prefix, active, home_href):
     links = []
-    for key, label, path in NAV:
+    for number, (key, label, path, hint) in enumerate(NAV, start=1):
         href = (prefix + path) or "./"
         current = ' aria-current="page"' if key == active else ""
         css = "nav-link nav-cta" if key == "contact" else "nav-link"
-        links.append(f'<li><a class="{css}" href="{href}"{current}>{label}</a></li>')
+        links.append(
+            f'<li><a class="{css}" href="{href}"{current}>'
+            f'<span class="nav-no" aria-hidden="true">{number:02d}</span>'
+            f'<span class="nav-label">{label}</span>'
+            f'<span class="nav-hint">{hint}</span></a></li>'
+        )
     return f"""<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
+  <span class="progress" aria-hidden="true"></span>
   <div class="wrap header-row">
-    <a class="logo logo-dark" href="{home_href}" aria-label="{escape(CO['brand'])} home">{logo(prefix, 'dark')}</a>
-    <button type="button" class="menu-button" aria-expanded="false" aria-controls="site-nav"><span class="menu-label">Menu</span></button>
+    <a class="logo" href="{home_href}" aria-label="{escape(CO['brand'])} home">{logo(prefix)}</a>
+    <button type="button" class="menu-button" aria-expanded="false" aria-controls="site-nav"><span class="menu-label">Menu</span><span class="menu-bars" aria-hidden="true"></span></button>
     <nav id="site-nav" class="site-nav" aria-label="Main">
       <ul>{''.join(links)}</ul>
       <div class="menu-extra">
@@ -206,11 +202,30 @@ def header(prefix, active, home_href):
 </header>"""
 
 
+def next_card(active, prefix):
+    """A large card at the foot of each main page that leads to the next one."""
+    keys = [item[0] for item in NAV]
+    if active not in keys:
+        return ""
+    following = NAV[(keys.index(active) + 1) % len(NAV)]
+    key, label, path, hint = following
+    lead = "Back to the start" if key == "home" else "Next"
+    href = (prefix + path) or "./"
+    return f"""<section class="wrap next" aria-label="Continue">
+  <a class="next-card tilt" href="{href}">
+    <span class="eyebrow">{lead}</span>
+    <span class="next-title">{label}</span>
+    <span class="next-hint">{hint}</span>
+    <span class="next-arrow" aria-hidden="true">&rarr;</span>
+  </a>
+</section>"""
+
+
 def footer(prefix, home_href):
     office = " ".join(escape(x) for x in CO["office_lines"])
     return f"""<footer class="site-footer">
   <div class="wrap">
-    <a class="logo logo-light footer-logo" href="{home_href}" aria-label="{escape(CO['brand'])} home">{logo(prefix, 'light')}</a>
+    <a class="logo footer-logo" href="{home_href}" aria-label="{escape(CO['brand'])} home">{logo(prefix)}</a>
     <div class="footer-grid">
       <address class="statutory">
         <p class="statutory-name">{escape(CO['legal_name'])}</p>
@@ -235,7 +250,7 @@ def footer(prefix, home_href):
 </footer>"""
 
 
-def document(*, title, description, canonical, prefix, active, body, page_class, indexable):
+def document(*, title, description, canonical, prefix, active, body, page_class, scene, indexable):
     home_href = prefix or "./"
     robots = "index, follow" if indexable else "noindex, nofollow"
     origin = PUB["canonical_origin"]
@@ -268,15 +283,19 @@ def document(*, title, description, canonical, prefix, active, body, page_class,
 <link rel="icon" href="{prefix}assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="{prefix}assets/brand/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="{prefix}assets/brand/apple-touch-icon.png">
-<link rel="preload" href="{prefix}assets/fonts/source-serif-4-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{prefix}assets/fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{prefix}assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{prefix}assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{prefix}assets/css/styles.css">
-<script src="{prefix}assets/js/site.js"></script>
+<script src="{prefix}assets/js/boot.js"></script>
+<script src="{prefix}assets/js/site.js" defer></script>
+<script src="{prefix}assets/js/scene.js" defer></script>
 </head>
-<body class="{page_class}">
+<body class="{page_class}" data-scene="{scene}">
+<canvas id="stage" aria-hidden="true"></canvas>
 {header(prefix, active, home_href)}
 <main id="main" tabindex="-1">
 {body}
+{next_card(active, prefix)}
 </main>
 {footer(prefix, home_href)}
 </body>
@@ -302,15 +321,10 @@ def fill(template, prefix):
         "team_cards": team_cards(prefix),
         "beacon_h3": beacon_items(3),
         "principle_slides": principle_slides(prefix),
-        "principle_dots": principle_dots(),
         "principle_list": principle_list(),
         "sector_cards": sector_cards(),
         "outside_items": outside_items(),
         "status_statement": status_statement(),
-        "photo_hero": photo("hero", prefix, "City office buildings", "hero-img", eager=True),
-        "photo_principles": photo("principles", prefix, "Research work at a desk", "cover"),
-        "photo_research": photo("research", prefix, "A meeting room", "cover"),
-        "photo_contact": photo("contact", prefix, "People meeting around a table", "cover"),
     }
 
     def swap(match):
@@ -340,7 +354,7 @@ def build():
         write(DIST / path / "index.html", document(
             title=title, description=description, canonical=path, prefix=prefix,
             active=active, body=fill(template, prefix), page_class=f"page-{key}",
-            indexable=PUB["indexable"]))
+            scene=SCENES[key], indexable=PUB["indexable"]))
 
     # The 404 page can be served from any depth, so it needs absolute paths.
     base = PUB["base_path"]
@@ -349,7 +363,7 @@ def build():
         title="Page not found | Nuvont Capital",
         description="The page you asked for could not be found.",
         canonical=None, prefix=base, active=None, body=fill(template, base),
-        page_class="page-404", indexable=False))
+        page_class="page-404", scene="missing", indexable=False))
 
     origin = PUB["canonical_origin"]
     urls = "\n".join(f"  <url><loc>{origin}/{p[1]}</loc></url>" for p in PAGES)
