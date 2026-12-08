@@ -28,7 +28,6 @@ def fail(where, message):
 # fingerprints so that the words themselves are never published.
 WORDS = {
     "f697aaeaa602b1ff3da09052af6f7e5193d1d9772d1c7cead9ee166256ec5125",
-    "e7690f050af370f0eeef17377f6b4d9ab909960eae9e6fa073a149b3b21b99ea",
     "0eb15ad185af2b351ef4be172745e9dcdfca32f2b0b4e96ffc45af98e813b74d",
     "e211acac0ec0f4ef0da54e19271634bfe1669ea424404a200f6697679281695f",
     "dd6d876548037ec722252b45795206575e7040eba1ca076cf1732a4a903cadba",
@@ -37,6 +36,10 @@ WORDS = {
     "47032622e20b741b293bd1fe1430229d032868cd769075f0a62ac9e985242fd9",
     "870e586efea39af229438e2fa46bbc6d4a40cb1c4d78884de06e7fb54847bbc1",
     "99401a294931bb4fb58bc21f4079b18bdf37a1894e311ec1069be547d861adb9",
+}
+# Two-word phrases that must not appear (also stored as fingerprints).
+PHRASES = {
+    "0f7d15bee5c1d18b9d7c7137f7c8a84fb66c163d4a52b8f6b7fb772395361e21",
 }
 FRAGMENTS = {
     8: "d9c7b8f0df2e535cb793efe5bf2a74b75c6db402e67547db64dba6308a6dbca1",
@@ -84,7 +87,10 @@ def check_blocked_wording():
         if path.suffix.lower() in text_types:
             content = path.read_text(encoding="utf-8", errors="ignore")
             checked["files"] += 1
-        for token in re.findall(r"[a-z]+", (name + "\n" + content).lower()):
+        tokens = re.findall(r"[a-z]+", (name + "\n" + content).lower())
+        if any(digest(a + " " + b) in PHRASES for a, b in zip(tokens, tokens[1:])):
+            fail(name, "contains a blocked phrase")
+        for token in tokens:
             if digest(token) in WORDS:
                 fail(name, "contains a blocked word")
                 break
