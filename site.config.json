@@ -29,40 +29,149 @@
     "disclosure_lines": []
   },
   "team": [
-    {"slug": "vanil-mehta", "name": "Vanil Mehta", "role": "Founder & CEO", "bio": "Vanil Mehta brings 10 years of investing experience managing the family office portfolio. An MBA graduate with advanced financial training, he specialises in deep-dive fundamental research and has a keen eye for scalable businesses."},
-    {"slug": "rahil-mehta", "name": "Rahil Mehta", "role": "Founder & CIO", "bio": "Rahil Mehta holds a Master's degree and has pursued five equity-specific fundamental courses. With over five years of active investment management, he brings a sharp analytical edge, sectoral insights and a strong focus on capital preservation with growth."},
-    {"slug": "mihir-singhvi", "name": "Mihir Singhvi", "role": "COO", "bio": "Mihir Singhvi holds an MBA in Finance from Atlasskilltech University and brings experience across global financial institutions and investment roles."},
-    {"slug": "jenil-jain", "name": "Jenil Jain", "role": "Research Analyst", "bio": "Jenil Jain holds a BBA with a specialisation in Finance from NMIMS and brings over six years of experience in equity market investing. As a Research Analyst, he specialises in SME investing, precision-driven analysis and disciplined research frameworks."},
-    {"slug": "yash-jain", "name": "Yash Jain", "role": "Research Analyst", "bio": "Yash Jain holds a BBA in Finance from NMIMS, Mumbai, and has been actively investing in equity markets for over four years. As a fundamental research analyst, he brings strong company-level analytical skills, disciplined evaluation frameworks and a focus on long-term value creation through rigorous research."},
-    {"slug": "manya-jain", "name": "Manya Jain", "role": "Research Analyst", "bio": "Manya Jain is pursuing a BFM with a specialisation in Finance from H.R. College and brings over five years of experience in equity market investing."},
-    {"slug": "manthan-surana", "name": "Manthan Surana", "role": "Associate", "bio": "Equity research and long-term value investing."},
-    {"slug": "ronish-mehta", "name": "Ronish Mehta", "role": "Associate", "bio": "Equity research and quantitative finance."},
-    {"slug": "vishal-choudhary", "name": "Vishal Choudhary", "role": "", "bio": ""}
+    {
+      "slug": "vanil-mehta",
+      "name": "Vanil Mehta",
+      "role": "Founder & CEO",
+      "bio": "Vanil Mehta brings 10 years of investing experience managing the family office portfolio. An MBA graduate with advanced financial training, he specialises in deep-dive fundamental research and has a keen eye for scalable businesses."
+    },
+    {
+      "slug": "rahil-mehta",
+      "name": "Rahil Mehta",
+      "role": "Founder & CIO",
+      "bio": "Rahil Mehta holds a Master's degree and has pursued five equity-specific fundamental courses. With over five years of active investment management, he brings a sharp analytical edge, sectoral insights and a strong focus on capital preservation with growth."
+    },
+    {
+      "slug": "mihir-singhvi",
+      "name": "Mihir Singhvi",
+      "role": "COO",
+      "bio": "Mihir Singhvi holds an MBA in Finance from Atlasskilltech University and brings experience across global financial institutions and investment roles."
+    },
+    {
+      "slug": "jenil-jain",
+      "name": "Jenil Jain",
+      "role": "Research Analyst",
+      "bio": "Jenil Jain holds a BBA with a specialisation in Finance from NMIMS and brings over six years of experience in equity market investing. As a Research Analyst, he specialises in SME investing, precision-driven analysis and disciplined research frameworks."
+    },
+    {
+      "slug": "yash-jain",
+      "name": "Yash Jain",
+      "role": "Research Analyst",
+      "bio": "Yash Jain holds a BBA in Finance from NMIMS, Mumbai, and has been actively investing in equity markets for over four years. As a fundamental research analyst, he brings strong company-level analytical skills, disciplined evaluation frameworks and a focus on long-term value creation through rigorous research."
+    },
+    {
+      "slug": "manya-jain",
+      "name": "Manya Jain",
+      "role": "Research Analyst",
+      "bio": "Manya Jain is pursuing a BFM with a specialisation in Finance from H.R. College and brings over five years of experience in equity market investing."
+    },
+    {
+      "slug": "manthan-surana",
+      "name": "Manthan Surana",
+      "role": "Associate",
+      "bio": "Equity research and long-term value investing."
+    },
+    {
+      "slug": "ronish-mehta",
+      "name": "Ronish Mehta",
+      "role": "Associate",
+      "bio": "Equity research and quantitative finance."
+    },
+    {
+      "slug": "vishal-choudhary",
+      "name": "Vishal Choudhary",
+      "role": "",
+      "bio": ""
+    }
   ],
   "principles": [
-    {"title": "Fundamentals-First Research", "text": "Every view starts with the business: its filings, cash flows, industry structure and the assumptions that sit behind them."},
-    {"title": "Scalable, High-Quality Businesses", "text": "We look for businesses with room to grow and the economics to fund that growth sensibly."},
-    {"title": "Strong Management & Governance", "text": "We weigh the track record, incentives and conduct of promoters and management, including related-party dealings and the quality of disclosure."},
-    {"title": "Balance Sheet Strength", "text": "We study debt, working capital and cash conversion, because a weak balance sheet narrows choices when conditions turn."},
-    {"title": "Valuation Discipline & Downside Protection", "text": "The price paid matters. We ask what could go wrong and how much is already assumed. No approach removes the risk of loss."}
+    {
+      "title": "Universe Screening",
+      "image": "trading"
+    },
+    {
+      "title": "Fundamentals-First Research",
+      "image": "boardroom"
+    },
+    {
+      "title": "Strong Management & Governance",
+      "image": "people"
+    },
+    {
+      "title": "Balance Sheet Strength",
+      "image": "meeting-room"
+    },
+    {
+      "title": "Valuation Discipline & Downside Protection",
+      "image": "handshake"
+    }
   ],
   "beacon": [
-    {"title": "Business Quality", "text": "Focus on companies with durable competitive advantages that sustain long-term profitability."},
-    {"title": "Earnings Growth", "text": "Preference for scalable business models with consistent growth visibility and improving margins."},
-    {"title": "Analytical Depth", "text": "Rigorous bottom-up research supported by deep industry insights and proprietary analysis."},
-    {"title": "Capital Allocation", "text": "Assessment of management's discipline in deploying capital, balance sheet strength and leverage decisions."},
-    {"title": "Opportunity Scouting", "text": "Identification of structural tailwinds, emerging themes and mispriced long-term opportunities."},
-    {"title": "Nimble Execution", "text": "Agile portfolio management that adapts to evolving market conditions and new information."}
+    {
+      "title": "Business Quality",
+      "text": "Focus on companies with durable competitive advantages that sustain long-term profitability."
+    },
+    {
+      "title": "Earnings Growth",
+      "text": "Preference for scalable business models with consistent growth visibility and improving margins."
+    },
+    {
+      "title": "Analytical Depth",
+      "text": "Rigorous bottom-up research supported by deep industry insights and proprietary analysis."
+    },
+    {
+      "title": "Capital Allocation",
+      "text": "Assessment of management's discipline in deploying capital, balance sheet strength and leverage decisions."
+    },
+    {
+      "title": "Opportunity Scouting",
+      "text": "Identification of structural tailwinds, emerging themes and mispriced long-term opportunities."
+    },
+    {
+      "title": "Nimble Execution",
+      "text": "Agile portfolio management that adapts to evolving market conditions and new information."
+    }
   ],
-  "focus_sectors": [
-    {"title": "Defence & Aerospace", "text": "Domestic manufacturing, supply chains and the length and quality of order cycles."},
-    {"title": "Capital Goods", "text": "Capacity expansion, order books, execution and working-capital intensity."},
-    {"title": "Data Centres & AI", "text": "Power, cooling, connectivity and the equipment and services behind computing capacity."},
-    {"title": "Semiconductors", "text": "Assembly, testing, design services and the wider electronics supply chain."},
-    {"title": "Renewable Energy", "text": "Generation equipment, grid integration, project execution and policy dependence."},
-    {"title": "Pharmaceuticals & Bio-Tech", "text": "Regulatory track record, research pipelines and manufacturing quality."},
-    {"title": "Energy Storage", "text": "Battery and storage technologies, input costs and the pace of adoption."},
-    {"title": "Industrial Automation", "text": "Factory modernisation, controls, robotics and recurring service income."}
-  ],
-  "outside_focus": ["Commodities", "Trading Companies", "Small-Cap Banking", "Commodity Chemicals"]
+  "principles_note": "Only Step 01 (Universe Screening) is on the Figma board. Steps 02 to 05 are working titles from the earlier draft, shown with placeholder photos until the real steps are confirmed.",
+  "performance": {
+    "_note": "The Home page card from the Figma board. It is a performance claim, so the build refuses to publish it on an indexable (live) site until 'approved' is set to true after a written compliance review. Set 'enabled' to false to remove the card.",
+    "enabled": true,
+    "approved": false,
+    "label": "Performance",
+    "figure": "66%",
+    "metric": "CAGR",
+    "caption": "Over the past decade"
+  },
+  "fund_facts": [
+    {
+      "title": "Minimum Capital",
+      "value": "INR 1 Cr",
+      "icon": "coins"
+    },
+    {
+      "title": "Horizon",
+      "value": "2 to 5 years",
+      "icon": "hourglass"
+    },
+    {
+      "title": "Stock Universe",
+      "value": "500",
+      "icon": "chart"
+    },
+    {
+      "title": "Investment Horizon",
+      "value": "Long Only",
+      "icon": "swap"
+    },
+    {
+      "title": "Structure",
+      "value": "Open Ended",
+      "icon": "gear"
+    },
+    {
+      "title": "Marketcap Horizon",
+      "value": "Small-Mid Cap",
+      "icon": "hand"
+    }
+  ]
 }

@@ -102,8 +102,10 @@ class Page(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.tags, self.text, self.headings, self.ids = [], [], [], set()
+        self.claim_text = []
         self._skip = 0
         self._script_open = None
+        self._claim_depth = 0
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -115,16 +117,24 @@ class Page(HTMLParser):
         if tag in ("script", "style"):
             self._skip += 1
             self._script_open = (tag, attrs)
+        if self._claim_depth:
+            self._claim_depth += 1
+        elif attrs.get("data-claim") == "performance":
+            self._claim_depth = 1
 
     def handle_endtag(self, tag):
         if tag in ("script", "style"):
             self._skip -= 1
             self._script_open = None
+        if self._claim_depth:
+            self._claim_depth -= 1
 
     def handle_data(self, data):
         if self._skip:
             if data.strip():
                 self.tags.append(("inline-code", {}))
+        elif self._claim_depth:
+            self.claim_text.append(data)
         else:
             self.text.append(data)
 
@@ -177,8 +187,15 @@ def check_page(path):
             fail(name, f"inline style or event handler on <{tag}>")
         if tag == "script" and not attrs.get("src"):
             fail(name, "script without a source file")
-        if tag in ("form", "iframe", "object", "embed", "input"):
+        if tag in ("iframe", "object", "embed"):
             fail(name, f"unexpected <{tag}> element")
+        if tag in ("form", "input", "textarea") and path.parent.name != "contact":
+            fail(name, f"unexpected <{tag}> element")
+        if tag == "form" and not (attrs.get("action", "").startswith("mailto:" + CO["email"])
+                                  and attrs.get("method") == "post"):
+            fail(name, "the enquiry form must only open an email to the official address")
+        if tag == "input" and attrs.get("type") not in ("text", "tel", "email"):
+            fail(name, "unexpected input type")
         if tag == "img" and "alt" not in attrs:
             fail(name, "image without alt text")
 
@@ -243,6 +260,15 @@ def check_page(path):
         found = re.search(pattern, visible, re.I)
         if found:
             fail(name, f"{label}: '{found.group(0)}'")
+
+    claims = " ".join(page.claim_text).strip()
+    if claims:
+        if path != DIST / "index.html":
+            fail(name, "performance figures may only appear on the Home page card")
+        if PUB["indexable"] and not CONFIG["performance"].get("approved"):
+            fail(name, "performance card is live without compliance approval")
+        if not CONFIG["performance"].get("enabled"):
+            fail(name, "performance card is shown although it is switched off")
 
     emails = set(re.findall(r"[\w.+-]+@[\w-]+\.[\w.-]*\w", raw))
     if emails - {CO["email"]}:

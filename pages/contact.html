@@ -1,30 +1,44 @@
-<section class="page-intro" data-section="Overview" aria-labelledby="page-title">
-  <div class="wrap">
-    <h1 id="page-title" class="page-title">Contact <em>Us</em></h1>
-    <p class="lead">Get in touch with us for any enquiries and questions.</p>
+<section class="contact-page">
+  <div class="wrap contact-grid">
+    <div class="contact-main">
+      <h1 class="page-title">Contact Us</h1>
+      <p class="contact-lead">Get in touch with us for any enquiries and questions.</p>
+      <form class="enquiry" data-enquiry action="mailto:{{email}}" method="post" enctype="text/plain">
+        <div class="field-row">
+          <div class="field">
+            <label for="f-name">Name</label>
+            <input id="f-name" name="Name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="f-number">Number</label>
+            <input id="f-number" name="Number" type="tel" autocomplete="tel">
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-type">Company / Individual Investor</label>
+          <input id="f-type" name="Company or individual investor" type="text" autocomplete="organization">
+        </div>
+        <div class="field">
+          <label for="f-message">Write your message to us</label>
+          <textarea id="f-message" name="Message" rows="3" required></textarea>
+        </div>
+        <button class="button" type="submit">Submit</button>
+        <p class="form-note">Submit opens a pre-filled email in your email app. Please do not send PAN, Aadhaar, bank details, passwords or other sensitive information. This website does not accept applications, subscriptions or payments.</p>
+      </form>
+    </div>
+    <div class="contact-side">
+      <div class="contact-info">
+        <div>
+          <h2 class="info-label">Email</h2>
+          <p><a href="mailto:{{email}}">{{email}}</a></p>
+        </div>
+        <div>
+          <h2 class="info-label">Visit us</h2>
+          <p><a class="underlined" href="{{maps_url}}" target="_blank" rel="noopener noreferrer">Google map address<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+          <address class="visually-hidden">{{legal_name}}, {{office}}</address>
+        </div>
+      </div>
+      <img class="contact-img" src="{{prefix}}assets/img/handshake.jpg" alt="Two people shaking hands across a desk with papers and a laptop" width="890" height="564" loading="lazy">
+    </div>
   </div>
-</section>
-
-<section class="wrap block contact" data-section="Details" aria-label="Contact details">
-  <div class="contact-cards">
-    <div class="glass tilt reveal">
-      <h2 class="label">Email</h2>
-      <p class="contact-big"><a href="mailto:{{email}}">{{email}}</a></p>
-      <p><a class="button" href="mailto:{{email}}?subject=Enquiry%20from%20the%20Nuvont%20Capital%20website&amp;body=Name%3A%0D%0ANumber%3A%0D%0ACompany%20or%20individual%20investor%3A%0D%0AMessage%3A%0D%0A">Send an enquiry<span class="visually-hidden"> by email</span></a></p>
-    </div>
-    <div class="glass tilt reveal">
-      <h2 class="label">Visit us</h2>
-      <address>
-        {{legal_name}}<br>
-        {{office}}
-      </address>
-      <p><a href="{{maps_url}}" target="_blank" rel="noopener noreferrer">Open in Google Maps<span class="visually-hidden"> (opens in a new tab)</span></a></p>
-    </div>
-    <div class="glass tilt reveal">
-      <h2 class="label">Queries and grievances</h2>
-      <p>{{grievance_name}}, {{grievance_title}}<br>
-        <a href="tel:{{phone_link}}">{{phone_display}}</a></p>
-    </div>
-  </div>
-  <p class="note reveal">Please do not send PAN, Aadhaar, bank details, passwords or other sensitive information by email. This website does not accept applications, subscriptions or payments.</p>
 </section>
