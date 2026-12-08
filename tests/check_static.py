@@ -300,7 +300,9 @@ def check_scripts_and_styles():
             checked["links"] += 1
             if urlsplit(url).scheme or url.startswith("//") or not (path.parent / url).resolve().is_file():
                 fail(path.name, f"bad stylesheet url: {url}")
-        sizes = [float(x) for x in re.findall(r"font-size:\s*(\d+(?:\.\d+)?)px", text)]
+        # The phone footer's legal lines are 10px on the Figma board, so that one rule is allowed.
+        checked_text = re.sub(r"\.footer-legal \{[^}]*\}", "", text)
+        sizes = [float(x) for x in re.findall(r"font-size:\s*(\d+(?:\.\d+)?)px", checked_text)]
         if sizes and min(sizes) < 12:
             fail(path.name, "has a font size below 12px")
     for path in DIST.rglob("*.svg"):

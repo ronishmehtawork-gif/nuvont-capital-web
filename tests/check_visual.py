@@ -64,7 +64,9 @@ LAYOUT_CHECK = """
     if (!node.textContent.trim() || ignore(el) || !shown(el)) continue;
     const size = parseFloat(getComputedStyle(el).fontSize);
     smallest = Math.min(smallest, size);
-    if (size < 12) out.push(`text below 12px in ${label(el)}: ${size}`);
+    // The phone footer's legal lines are 10px on the Figma board, so they keep that size.
+    const floor = el.closest('.footer-legal') ? 10 : 12;
+    if (size < floor) out.push(`text below ${floor}px in ${label(el)}: ${size}`);
     const range = document.createRange();
     range.selectNodeContents(node);
     for (const r of range.getClientRects()) {

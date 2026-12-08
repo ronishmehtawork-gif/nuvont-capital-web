@@ -205,10 +205,9 @@ html:not(.js) .slide { margin-bottom: 24px; }
 /* ---------- Our Offerings ---------- */
 .offer-hero-media { position: relative; }
 .offer-hero-media img { width: 100%; aspect-ratio: 1372 / 643; object-fit: cover; }
-.offer-hero-media::after { content: ""; position: absolute; inset: 0; background: rgba(8, 24, 21, .22); }
 .offer-hero-title {
   position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; padding: 0 24px; text-align: center;
-  font-family: var(--serif); font-size: var(--h50); line-height: var(--h50-lh); color: #fff; text-shadow: 0 1px 14px rgba(0, 0, 0, .35);
+  font-family: var(--serif); font-size: var(--h50); line-height: var(--h50-lh); color: #fff;
 }
 .offer-intro { padding: 108px 0 118px; text-align: center; }
 .offer-intro h1 { font-size: var(--h50); line-height: var(--h50-lh); }
@@ -416,7 +415,7 @@ html:not(.js) .slide { margin-bottom: 24px; }
   .teaser-img { margin-top: 28px; height: auto; aspect-ratio: 353 / 266; }
 
   .site-footer { padding: 28px 0 28px; }
-  .footer-legal { margin-top: 44px; font-size: 12px; line-height: 17px; }
+  .footer-legal { margin-top: 44px; font-size: 10px; line-height: 14px; }
   .footer-legal p { margin-bottom: 8px; }
 
   .offer-hero-media img { aspect-ratio: 353 / 490; object-position: 54% center; }
