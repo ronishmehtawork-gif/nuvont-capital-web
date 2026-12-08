@@ -10,7 +10,9 @@ Written for Ronish, in plain English. Last built: 8 Dec 2026.
 
 ## Step 1: Buy the right plan
 
-You need **Linux web hosting with cPanel** (not Windows hosting, not the website builder, not WordPress hosting). Any of the cPanel tiers works, because this site is tiny (about 1.5 MB, plain files, no database).
+You need **Linux web hosting with cPanel** (not Windows hosting, not the website builder, not WordPress hosting). The site is tiny (about 1.5 MB, plain files, no database), so storage and speed are not the issue. The padlock (SSL) is.
+
+**Pick Deluxe.** Starter does not list SSL, so it is out. Economy works, but its SSL is free for the first year only and then renews at the then-current price, and it allows one website. Deluxe lists free, unlimited SSL for all your websites and allows ten websites, for a small step up each month. On the checkout page, skip the extras you do not need (free email, security trials, a second domain). You already have a domain and company email, and the email add-on can start renewing on its own.
 
 Before you pay, check the plan page says all of these:
 - cPanel
@@ -68,7 +70,7 @@ Where each piece of wording lives, inside public_html:
 
 **Small edits (one sentence, a name, a role):** File Manager, right-click the file, **Edit**, press Ctrl+F to find the words, change them, **Save Changes**. Reload the page with Ctrl+Shift+R to see it.
 
-**Bigger or repeated edits (Terminal):** cPanel, then **Terminal**.
+**Bigger or repeated edits (Terminal):** if cPanel shows a **Terminal** icon, use it. If it does not, GoDaddy's own route is SSH: on your GoDaddy product page choose **Manage** next to the hosting plan, open the **Settings** tab, and next to **SSH access** choose **Manage** and switch it on. It shows your login details (your cPanel password doubles as the SSH password). Then open the **Terminal** app on your Mac and connect with those details. File Manager does the same job for single edits, so you are never stuck.
 
 ```
 cd ~/public_html
@@ -88,6 +90,10 @@ Three things to know when editing:
 cd ~/public_html
 grep -rniE "sebi[ -]registered|guarante|target price|buy now|sell now" --include=*.html .
 ```
+
+**Team photos need me.** The site decides at build time whether a card shows a photo or initials. Uploading a headshot to the server will not swap the initials card by itself. Send me the photos (800 x 1000, one per person) and I will give you a new zip.
+
+**Changes that repeat on every page** (the menu, the footer) live in each page file, so the same edit is made in all eight. The Terminal recipe above does that in one go, or ask me.
 
 ## The honest catch
 
