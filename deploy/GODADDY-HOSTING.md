@@ -86,7 +86,7 @@ Three things to know when editing:
 
 ```
 cd ~/public_html
-grep -rniE "sebi[ -]registered|guaranteed|target price|buy now|sell now" --include=*.html .
+grep -rniE "sebi[ -]registered|guarante|target price|buy now|sell now" --include=*.html .
 ```
 
 ## The honest catch
