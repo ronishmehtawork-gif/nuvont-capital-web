@@ -3,3 +3,5 @@ dist/
 __pycache__/
 .DS_Store
 node_modules/
+dist-godaddy/
+nuvont-capital-godaddy-upload.zip

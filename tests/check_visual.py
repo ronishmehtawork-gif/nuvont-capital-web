@@ -19,9 +19,10 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
-DIST = ROOT / "dist"
 CONFIG = json.loads((ROOT / "site.config.json").read_text())
-BASE = CONFIG["publishing"]["base_path"]
+sys.path.insert(0, str(ROOT))
+from build import DIST, PUB  # noqa: E402
+BASE = PUB["base_path"]
 SHOTS = Path(os.environ.get("SHOTS_DIR", ROOT / ".tmp" / "shots"))
 
 PAGES = ["", "our-offerings/", "team/", "contact/", "disclaimer/", "privacy/", "terms/", "404.html"]

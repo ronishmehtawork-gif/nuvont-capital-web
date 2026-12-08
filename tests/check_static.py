@@ -10,11 +10,10 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
-DIST = ROOT / "dist"
 CONFIG = json.loads((ROOT / "site.config.json").read_text(encoding="utf-8"))
-PUB, CO = CONFIG["publishing"], CONFIG["company"]
+CO = CONFIG["company"]
 sys.path.insert(0, str(ROOT))
-from build import CSP, PAGES  # noqa: E402
+from build import CSP, DIST, PAGES, PUB  # noqa: E402
 
 errors = []
 checked = {"pages": 0, "links": 0, "files": 0}

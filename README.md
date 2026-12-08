@@ -15,7 +15,8 @@ own mail app; nothing is sent to or stored by the site.
 | `site.config.json` | Company details, team, principles, sectors, publishing switches |
 | `pages/` | The words on each page |
 | `assets/` | Styles, scripts, fonts, brand files, team photos (see `ASSETS.md`) |
-| `build.py` | Puts the pages together into `dist/` |
+| `build.py` | Puts the pages together into `dist/` (`--godaddy` makes `dist-godaddy/` and an upload zip) |
+| `deploy/` | GoDaddy hosting settings (`godaddy.htaccess`) and the step-by-step guide |
 | `tests/` | Checks that must pass before anything is published |
 | `.github/workflows/deploy.yml` | Builds, checks and publishes on every change to `main` |
 
@@ -25,6 +26,9 @@ own mail app; nothing is sent to or stored by the site.
     python3 tests/check_static.py
     pip install -r requirements-test.txt && playwright install chromium
     python3 tests/check_visual.py
+
+For GoDaddy hosting, add `--godaddy` to the build, and set `NUVONT_TARGET=godaddy`
+before the two checks so they test that folder. See `deploy/GODADDY-HOSTING.md`.
 
 ## The design
 

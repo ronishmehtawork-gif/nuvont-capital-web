@@ -11,16 +11,27 @@ automatically. Otherwise a neutral placeholder is shown.
 """
 
 import json
+import os
 import re
 import shutil
+import sys
+import zipfile
 from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-DIST = ROOT / "dist"
 CONFIG = json.loads((ROOT / "site.config.json").read_text(encoding="utf-8"))
 
-PUB = CONFIG["publishing"]
+# Two ways to publish the same pages: GitHub Pages (the preview, under a
+# sub-path) and GoDaddy hosting (the domain root, with an .htaccess file).
+# `python3 build.py --godaddy` makes the GoDaddy folder and an upload zip.
+GODADDY = "--godaddy" in sys.argv or os.environ.get("NUVONT_TARGET") == "godaddy"
+DIST = ROOT / ("dist-godaddy" if GODADDY else "dist")
+UPLOAD_ZIP = ROOT / "nuvont-capital-godaddy-upload.zip"
+
+PUB = dict(CONFIG["publishing"])
+if GODADDY:
+    PUB["base_path"] = "/"
 CO = CONFIG["company"]
 REG = CONFIG["regulatory"]
 PERF = CONFIG["performance"]
@@ -407,6 +418,14 @@ def build():
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           f"{urls}\n</urlset>\n")
     write(DIST / "robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {origin}/sitemap.xml\n")
+    if GODADDY:
+        rules = (ROOT / "deploy" / "godaddy.htaccess").read_text(encoding="utf-8")
+        write(DIST / ".htaccess", rules.replace("{{csp}}", CSP))
+        with zipfile.ZipFile(UPLOAD_ZIP, "w", zipfile.ZIP_DEFLATED) as bundle:
+            for item in sorted(DIST.rglob("*")):
+                if item.is_file():
+                    bundle.write(item, item.relative_to(DIST).as_posix())
+        print(f"Wrote the upload zip {UPLOAD_ZIP.name}")
     print(f"Built {len(PAGES) + 1} pages into {DIST}")
 
 
