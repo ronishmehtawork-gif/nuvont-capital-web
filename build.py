@@ -88,14 +88,9 @@ PUBLISH_JS = ("boot.js", "site.js")
 # About Us band.
 MARK_POINTS = "263,2 83,116 0,208 102,174 262,3 219,103 236,163 271,117"
 
-ICONS = {
-    "coins": '<ellipse cx="24" cy="15" rx="9" ry="3.5"/><path d="M15 15v6c0 2 4 3.5 9 3.5s9-1.5 9-3.5v-6M15 21v6c0 2 4 3.5 9 3.5s9-1.5 9-3.5v-6M15 27v6c0 2 4 3.5 9 3.5s9-1.5 9-3.5v-6"/>',
-    "hourglass": '<path d="M16 12h16M16 36h16M17 12c0 7 7 8.5 7 12s-7 5-7 12M31 12c0 7-7 8.5-7 12s7 5 7 12"/>',
-    "chart": '<path d="M13 35h22M15 35V13M19 31v-6M24 31V20M29 31v-8M34 31V15"/><path d="M16 22l6-5 5 4 7-8"/>',
-    "swap": '<circle cx="17" cy="17" r="5"/><circle cx="31" cy="31" r="5"/><path d="M24 17h8l-3-3M24 31h-8l3 3"/>',
-    "gear": '<circle cx="24" cy="24" r="5"/><circle cx="24" cy="24" r="10"/><path d="M24 11v3M24 34v3M11 24h3M34 24h3M15 15l2 2M31 31l2 2M33 15l-2 2M17 31l-2 2"/>',
-    "hand": '<circle cx="28" cy="16" r="5"/><path d="M12 29h6l7 3h6c2 0 2.500 3 0 3h-7M12 26v10M18 29l5-2.500c2-1 4 1.500 2 3"/>',
-}
+# The six fund-fact icons, traced from the Figma frame (circle and artwork together) into
+# filled outlines. See fund_icons.json: {name: {w, h, d}} with d an SVG path in w x h units.
+FUND_ICONS = json.loads((ROOT / "fund_icons.json").read_text(encoding="utf-8"))
 
 
 def asset_exists(*parts):
@@ -110,9 +105,10 @@ def first_asset(folder, stem, extensions):
 
 
 def logo(prefix, kind="dark"):
-    """The wordmark and arrow as supplied, in dark green, sage or cream."""
-    size = {"dark": "logo-dark-1200.png", "light": "logo-light-1200.png", "sage": "logo-sage.png"}[kind]
-    width, height = (2000, 209) if kind == "sage" else (1200, 125)
+    """The wordmark and arrow as supplied: black (header), #82AAA6 (footer) or cream (flash screen)."""
+    size = {"black": "logo-black-1200.png", "dark": "logo-dark-1200.png", "light": "logo-light-1200.png",
+            "footer": "logo-footer.png", "sage": "logo-sage.png"}[kind]
+    width, height = (2000, 209) if kind in ("sage", "footer") else (1200, 125)
     return (f'<img class="logo-img" src="{prefix}assets/brand/{size}" alt="{escape(CO["brand"])}" '
             f'width="{width}" height="{height}">')
 
@@ -123,7 +119,7 @@ def team_cards(prefix):
         real = first_asset("team", person["slug"], ["jpg", "jpeg", "png", "webp"])
         if real:
             visual = (f'<img class="portrait" src="{prefix}{real}" '
-                      f'alt="Portrait of {escape(person["name"])}" loading="lazy" width="842" height="898">')
+                      f'alt="Portrait of {escape(person["name"])}" loading="lazy" width="842" height="910">')
         else:
             initials = "".join(word[0] for word in person["name"].split())
             visual = (f'<div class="portrait placeholder" aria-hidden="true">'
@@ -139,8 +135,17 @@ def team_cards(prefix):
 
 
 def beacon_lenses():
+    def two_lines(title):
+        first, _, rest = title.partition(" ")
+        return f'<span>{escape(first)}</span> <span>{escape(rest)}</span>' if rest else escape(title)
+    def body(p):
+        wide = escape(p["text"]).replace(chr(10), " <br class=lb>")
+        if not p.get("phone"):
+            return wide
+        narrow = escape(p["phone"]).replace(chr(10), " <br class=lm>")
+        return f'<span class="wide">{wide}</span><span class="narrow">{narrow}</span>'
     return "\n".join(
-        f'<li class="lens"><h3>{escape(p["title"])}</h3><p>{escape(p["text"])}</p></li>'
+        f'<li class="lens"><h3>{two_lines(p["title"])}</h3><p>{body(p)}</p></li>'
         for p in CONFIG["beacon"]
     )
 
@@ -173,10 +178,8 @@ def fund_cards():
     for fact in CONFIG["fund_facts"]:
         out.append(
             '<li class="fact"><span class="fact-icon" aria-hidden="true">'
-            '<svg viewBox="0 0 48 48" width="93" height="93" fill="none" stroke="currentColor" '
-            'stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">'
-            '<circle cx="24" cy="24" r="23"/>'
-            f'<g transform="translate(5.600 5.600) scale(0.766)">{ICONS[fact["icon"]]}</g></svg></span>'
+            f'<svg viewBox="0 0 {FUND_ICONS[fact["icon"]]["w"]} {FUND_ICONS[fact["icon"]]["h"]}" width="93" height="93" '
+            f'fill="currentColor" fill-rule="evenodd"><path d="{FUND_ICONS[fact["icon"]]["d"]}"/></svg></span>'
             f'<p class="fact-title">{escape(fact["title"])}</p>'
             f'<p class="fact-value">{escape(fact["value"])}</p></li>'
         )
@@ -187,8 +190,8 @@ def performance_card():
     """The Figma 'Performance' card. A performance claim: see site.config.json."""
     if not PERF["enabled"]:
         return ""
-    arrow = ('<svg class="perf-arrow" viewBox="0 0 24 24" width="24" height="24" fill="none" '
-             'stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>')
+    arrow = ('<svg class="perf-arrow" viewBox="0 0 18 20" width="18" height="20" fill="none" '
+             'stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1.2 18.6L16.6 3M6.4 1.2H16.8V12.6"/></svg>')
     return (f'<aside class="perf" data-claim="performance" aria-label="{escape(PERF["label"])}">'
             f'<p class="perf-label">{escape(PERF["label"])}{arrow}</p>'
             f'<p class="perf-figure"><span>{escape(PERF["figure"])}</span><span>{escape(PERF["metric"])}</span></p>'
@@ -233,7 +236,7 @@ def header(prefix, active, home_href, page_key):
     return f"""<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header{ruled}">
   <div class="wrap header-row">
-    <a class="logo" href="{home_href}" aria-label="{escape(CO['brand'])} home">{logo(prefix, 'dark')}</a>
+    <a class="logo" href="{home_href}" aria-label="{escape(CO['brand'])} home">{logo(prefix, 'black')}</a>
     <button type="button" class="menu-button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav id="site-nav" class="site-nav" aria-label="Main">
       <button type="button" class="menu-close">Close</button>
@@ -254,7 +257,7 @@ def footer(prefix, home_href):
     office = ", ".join(escape(x) for x in CO["office_lines"])
     return f"""<footer class="site-footer">
   <div class="wrap">
-    <a class="footer-logo" href="{home_href}" aria-label="{escape(CO['brand'])} home">{logo(prefix, 'sage')}</a>
+    <a class="footer-logo" href="{home_href}" aria-label="{escape(CO['brand'])} home">{logo(prefix, 'footer')}</a>
     <div class="footer-legal">
       <p class="footer-title">Regulatory disclaimer</p>
       <p>This website is for general information only and does not constitute an offer, solicitation or advice to deal in any securities or financial instruments. Registration of the fund with SEBI is in progress, and no units are offered through this website. Any Category III AIF offering will be made only to eligible investors, in line with SEBI regulations and through the fund&rsquo;s Disclosure Document. Past performance is not indicative of future results. The value of investments may fluctuate and can go up or down, and investors may not get back the amount originally invested. Investors are requested to read the Disclosure Document and Terms &amp; Conditions carefully, when available, and to seek independent professional advice before making any investment decision. Nuvont Capital and its affiliates accept no liability for any direct or consequential losses arising from the use of this website.</p>
@@ -303,7 +306,7 @@ def document(*, title, description, canonical, prefix, active, body, page_class,
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#163530">
+<meta name="theme-color" content="#063631">
 <link rel="icon" href="{prefix}assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="{prefix}assets/brand/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="{prefix}assets/brand/apple-touch-icon.png">

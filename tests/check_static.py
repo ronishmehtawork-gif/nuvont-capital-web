@@ -300,8 +300,9 @@ def check_scripts_and_styles():
             checked["links"] += 1
             if urlsplit(url).scheme or url.startswith("//") or not (path.parent / url).resolve().is_file():
                 fail(path.name, f"bad stylesheet url: {url}")
-        # The phone footer's legal lines are 10px on the Figma board, so that one rule is allowed.
-        checked_text = re.sub(r"\.footer-legal \{[^}]*\}", "", text)
+        # The Figma phone board sets three things below 12px: the footer legal lines (10px), the
+        # Offerings lens captions (11px) and the contact form placeholders (11px). Only those rules are allowed.
+        checked_text = re.sub(r"[^{}]*(?:\.footer-legal|\.lens|::placeholder)[^{}]*\{[^}]*\}", "", text)
         sizes = [float(x) for x in re.findall(r"font-size:\s*(\d+(?:\.\d+)?)px", checked_text)]
         if sizes and min(sizes) < 12:
             fail(path.name, "has a font size below 12px")
@@ -317,7 +318,7 @@ def check_required_content():
     required = [CO["legal_name"], CO["cin"], "1204U, Remi Commercio", "400053", CO["email"],
                 CO["phone_display"], CO["grievance_name"], CO["grievance_title"]]
     for item in required:
-        if item not in home:
+        if re.sub(r"\s+", " ", item) not in home:
             fail("dist/index.html", f"statutory footer is missing '{item}'")
     team = re.sub(r"\s+", " ", " ".join(parse(DIST / "team" / "index.html").text))
     if len(CONFIG["team"]) != 9:

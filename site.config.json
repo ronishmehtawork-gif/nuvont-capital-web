@@ -18,7 +18,7 @@
     "email": "contact@nuvontcapital.com",
     "grievance_name": "Vanil Mehta",
     "grievance_title": "Founder & CEO",
-    "phone_display": "+91 98190 61857",
+    "phone_display": "+91\u00a098190\u00a061857",
     "phone_link": "+919819061857",
     "maps_url": "https://www.google.com/maps/search/?api=1&query=Remi+Commercio%2C+Off+Veera+Desai+Road%2C+Andheri+West%2C+Mumbai+400053"
   },
@@ -109,27 +109,33 @@
   "beacon": [
     {
       "title": "Business Quality",
-      "text": "Focus on companies with durable competitive advantages that sustain long-term profitability."
+      "text": "Focus on companies with durable\ncompetitive advantages that\nsustain long-term profitability.",
+      "phone": "Focus on companies with durable\ncompetitive advantages that\nsustain long-term profitability."
     },
     {
       "title": "Earnings Growth",
-      "text": "Preference for scalable business models with consistent growth visibility and improving margins."
+      "text": "Preference for scalable business\nmodels with consistent growth\nvisibility and improving margins.",
+      "phone": "Preference for scalable business\nmodels with consistent growth\nvisibility and improving margins."
     },
     {
       "title": "Analytical Depth",
-      "text": "Rigorous bottom-up research supported by deep industry insights and proprietary analysis."
+      "text": "Rigorous bottom-up research\nsupported by deep industry\ninsights and proprietary analysis.",
+      "phone": "Rigorous bottom-up research\nsupported by deep industry\ninsights and proprietary analysis."
     },
     {
       "title": "Capital Allocation",
-      "text": "Assessment of management's discipline in deploying capital, balance sheet strength and leverage decisions."
+      "text": "Assessment of management’s discipline\nin deploying capital, balance sheet\nstrength, and leverage decisions.",
+      "phone": "Assessment of management’s\ndiscipline in deploying capital,\nbalance sheet strength, and\nleverage decisions."
     },
     {
       "title": "Opportunity Scouting",
-      "text": "Identification of structural tailwinds, emerging themes and mispriced long-term opportunities."
+      "text": "Identification of structural\ntailwinds, emerging themes, and\nmispriced long-term opportunities.",
+      "phone": "Identification of structural tailwinds,\nemerging themes, and mispriced\nlong-term opportunities."
     },
     {
       "title": "Nimble Execution",
-      "text": "Agile portfolio management that adapts to evolving market conditions and new information."
+      "text": "Agile portfolio management\nthat adapts to evolving market\nconditions and new information.",
+      "phone": "Agile portfolio management\nthat adapts to evolving market\nconditions and new information."
     }
   ],
   "principles_note": "Only Step 01 (Universe Screening) is on the Figma board. Steps 02 to 05 are working titles from the earlier draft, shown with placeholder photos until the real steps are confirmed.",
@@ -144,23 +150,23 @@
   },
   "fund_facts": [
     {
-      "title": "Minimum Capital",
-      "value": "INR 1 Cr",
+      "title": "Minimum",
+      "value": "Capital - 1Cr",
       "icon": "coins"
     },
     {
-      "title": "Horizon",
+      "title": "Horizon -",
       "value": "2 to 5 years",
       "icon": "hourglass"
     },
     {
-      "title": "Stock Universe",
+      "title": "Stock Universe -",
       "value": "500",
       "icon": "chart"
     },
     {
-      "title": "Investment Horizon",
-      "value": "Long Only",
+      "title": "Investment",
+      "value": "Horizon-Long Only",
       "icon": "swap"
     },
     {
@@ -169,7 +175,7 @@
       "icon": "gear"
     },
     {
-      "title": "Marketcap Horizon",
+      "title": "Marketcap Horizon -",
       "value": "Small-Mid Cap",
       "icon": "hand"
     }

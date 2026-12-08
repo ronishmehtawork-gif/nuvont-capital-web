@@ -98,6 +98,7 @@
     function show(target, userAction) {
       index = (target + slides.length) % slides.length;
       slides.forEach(function (slide, i) { slide.hidden = i !== index; });
+      slider.classList.toggle("is-first", index === 0);
       dots.forEach(function (dot, i) {
         dot.classList.toggle("is-active", i === index);
         if (i === index) { dot.setAttribute("aria-current", "true"); } else { dot.removeAttribute("aria-current"); }
@@ -144,7 +145,16 @@
     });
   }
 
+  /* The message box grows with what is typed, so it keeps the single-line look from the design. */
+  function setupAutosize() {
+    var box = document.querySelector(".enquiry textarea");
+    if (!box) { return; }
+    function fit() { box.style.height = "auto"; box.style.height = Math.max(33, box.scrollHeight) + "px"; }
+    box.addEventListener("input", fit);
+  }
+
   function start() {
+    setupAutosize();
     runIntro();
     setupMenu();
     setupSlider();

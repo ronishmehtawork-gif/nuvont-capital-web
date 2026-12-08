@@ -64,8 +64,8 @@ LAYOUT_CHECK = """
     if (!node.textContent.trim() || ignore(el) || !shown(el)) continue;
     const size = parseFloat(getComputedStyle(el).fontSize);
     smallest = Math.min(smallest, size);
-    // The phone footer's legal lines are 10px on the Figma board, so they keep that size.
-    const floor = el.closest('.footer-legal') ? 10 : 12;
+    // The Figma phone board sets the footer legal lines at 10px and the Offerings lens captions at 11px.
+    const floor = el.closest('.footer-legal') ? 10 : el.closest('.lens') ? 11 : 12;
     if (size < floor) out.push(`text below ${floor}px in ${label(el)}: ${size}`);
     const range = document.createRange();
     range.selectNodeContents(node);
@@ -150,7 +150,12 @@ def check_slider(page, where):
     expect(visible_slides(page) == [2] and active_dot(page) == 2, f"{where}: Next did not move to step 2")
     page.locator(".slider-prev").click()
     expect(visible_slides(page) == [1], f"{where}: Previous did not return to step 1")
-    page.locator(".slider-prev").click()
+    # The Figma phone board shows no Previous button on step 1, so the loop is tried with the keyboard there.
+    if page.locator(".slider-prev").is_visible():
+        page.locator(".slider-prev").click()
+    else:
+        page.locator("[data-slider]").focus()
+        page.keyboard.press("ArrowLeft")
     expect(visible_slides(page) == [5], f"{where}: Previous from step 1 should loop to step 5")
     page.locator(".dot").nth(2).click()
     expect(visible_slides(page) == [3], f"{where}: a dot did not open step 3")
