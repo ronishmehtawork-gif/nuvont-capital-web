@@ -307,9 +307,9 @@ def document(*, title, description, canonical, prefix, active, body, page_class,
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#063631">
-<link rel="icon" href="{prefix}assets/brand/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="{prefix}assets/brand/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="{prefix}assets/brand/apple-touch-icon.png">
+<link rel="icon" href="{prefix}assets/brand/favicon-beige.svg" type="image/svg+xml">
+<link rel="icon" href="{prefix}assets/brand/favicon-beige-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{prefix}assets/brand/apple-touch-icon-beige.png">
 <link rel="preload" href="{prefix}assets/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{prefix}assets/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{prefix}assets/css/styles.css">

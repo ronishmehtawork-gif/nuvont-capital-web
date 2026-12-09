@@ -10,7 +10,7 @@ document: everything in this repository is public.
 | `assets/brand/logo-light.png` | PNG about 2000 wide | Installed. For dark green backgrounds, transparent |
 | `assets/brand/logo-*-1200.png`, `logo-sage.png` | PNG | Installed. Header, footer and loading-screen logos |
 | `assets/img/*.jpg` | Seven photos | Installed. Captured from the Figma board, so slightly soft; send the original files for sharper pictures |
-| `assets/brand/favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `og-image.png` | | Installed from the brand files |
+| `assets/brand/favicon-beige.svg`, `favicon-beige-32.png`, `apple-touch-icon-beige.png`, `og-image.png` | | Beige tile with the green arrow (9 Dec), so the public site is distinct from the internal site's green tab icon; `og-image.png` installed from the brand files |
 | `assets/team/vanil-mehta.jpg` | 800 x 1000 | Same crop and background for all |
 | `assets/team/rahil-mehta.jpg` | 800 x 1000 | |
 | `assets/team/mihir-singhvi.jpg` | 800 x 1000 | |
