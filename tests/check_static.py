@@ -321,8 +321,8 @@ def check_required_content():
         if re.sub(r"\s+", " ", item) not in home:
             fail("dist/index.html", f"statutory footer is missing '{item}'")
     team = re.sub(r"\s+", " ", " ".join(parse(DIST / "team" / "index.html").text))
-    if len(CONFIG["team"]) != 9:
-        fail("site.config.json", "team should have 9 people")
+    if len(CONFIG["team"]) != 10:
+        fail("site.config.json", "team should have 10 people")
     for person in CONFIG["team"]:
         if person["name"] not in team or (person.get("role") and person["role"] not in team):
             fail("dist/team/index.html", f"missing {person['name']}")
