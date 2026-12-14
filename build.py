@@ -77,8 +77,7 @@ PAGES = [
 # Pages that carry a thin rule under the header, as on the Figma board.
 RULED = {"team", "contact"}
 
-# Only these asset folders and files are published. Older files that may still
-# sit in the repository (3D scene, earlier fonts) are not copied.
+# Only these asset folders and files are published. Anything else added under assets/ later is not copied.
 PUBLISH_DIRS = ("brand", "css", "fonts", "img", "js", "team")
 PUBLISH_FONTS = ("source-serif-4-latin-opsz-normal.woff2", "jost-latin-wght-normal.woff2",
                  "LICENSE-SourceSerif4.txt", "LICENSE-Jost.txt")
